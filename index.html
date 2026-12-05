@@ -869,8 +869,8 @@ img{ -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none; -webk
       <p>미션을 확인하고 사진이나 한 줄로 인증해 보세요. <br>올린 내용은 모두에게 공개돼요.</p>
     </div>
     <section class="form-box esg-panel" aria-labelledby="esgLogTitle">
-      <h3 id="esgLogTitle" tabindex="-1">나의 태화누리 ESG 기록</h3>
-      <p class="hint" id="esgLogHint">친환경 이동 기록은 이 브라우저에만 저장됩니다. 탄소감축 추정치에는 자동차로 이동할 거리를 대체한 기록만 합산합니다.</p>
+      <h3 id="esgLogTitle" tabindex="-1">나의 태화누리 이동 기록</h3>
+      <p class="hint" id="esgLogHint">이동 기록은 이 브라우저에만 저장됩니다. 자동차로 이동할 거리를 걷기·러닝으로 대체한 경우에만 예상 탄소감축 정보를 함께 표시합니다.</p>
       <p id="esgTotals" role="status"></p>
       <ul class="esg-records" id="esgRecords"></ul>
       <form id="esgLog" aria-describedby="esgLogHint">
@@ -890,7 +890,7 @@ img{ -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none; -webk
           <input type="checkbox" id="esgReplacedCar">
           <span>자동차로 갈 거리를 이 코스의 걷기·러닝으로 대체했어요.</span>
         </label>
-        <button type="submit" class="btn solid">ESG 기록 저장</button>
+        <button type="submit" class="btn solid">이동 기록 저장</button>
         <p class="hint" id="esgLogStatus" role="status"></p>
       </form>
     </section>
@@ -1965,9 +1965,10 @@ e1:'457510', r3:'442021', v3:'51177', r4:'440690', e2:'448702', e5:'445177', g6:
         '<span class="course-level">'+c.level+'</span>' +
       '</div>' +
       '<div class="course-meta"><span>📏 '+c.dist+'</span><span>⏱ '+c.time+'</span><span>🏃 '+c.type+'</span></div>' +
-      '<div class="course-carbon"><strong>예상 탄소감축량 약 '+estimatedCarbon(parseFloat(c.dist))+'</strong>' +
-        '<p class="hint">같은 거리의 자동차 이동을 걷기·러닝으로 대체했다고 가정한 추정치입니다.</p>' +
-        '<button type="button" class="btn" data-record-course="'+i+'">이 코스 이용 기록</button></div>' +
+      '<div class="course-carbon"><strong>🌿 이동의 환경적 의미</strong>' +
+        '<p>같은 거리의 자동차 이동을 걷기·러닝으로 대체한 경우, 약 '+estimatedCarbon(parseFloat(c.dist))+'의 배출을 줄이는 효과로 추정할 수 있습니다.</p>' +
+        '<p class="hint">기존 이동수단과 이용조건에 따라 실제 효과는 달라질 수 있습니다.</p>' +
+        '<button type="button" class="btn" data-record-course="'+i+'">이 코스 이동 기록</button></div>' +
       '<div class="course-esg">' + (c.esg||[]).map(function(x){return '<span>'+x+'</span>';}).join('') + '</div>' +
       '<div class="course-route">' + c.route.map(function(wp,idx){
         return '<span class="wp">'+(idx+1)+'. '+wp.n+'</span>' + (idx < c.route.length-1 ? '<span class="arrow">→</span>' : '');
@@ -2023,8 +2024,8 @@ e1:'457510', r3:'442021', v3:'51177', r4:'440690', e2:'448702', e5:'445177', g6:
         km += record.km;
         if(record.replacedCar) replacedKm += record.km;
       });
-      totals.textContent = '누적 친환경 이동 ' + km.toFixed(1) + ' km · 예상 누적 탄소감축량 ' +
-        estimatedCarbon(replacedKm) + ' · 실천기록 ' + records.length + '건';
+      totals.textContent = '기록한 이동거리 ' + km.toFixed(1) + ' km · 자동차 이동 대체 시 예상 배출감축 효과 ' +
+        estimatedCarbon(replacedKm) + ' · 이동기록 ' + records.length + '건';
       records.slice(-5).reverse().forEach(function(record){
         var item = document.createElement('li');
         item.textContent = new Date(record.date).toLocaleDateString('ko-KR') + ' · ' + record.course +
@@ -2056,7 +2057,7 @@ e1:'457510', r3:'442021', v3:'51177', r4:'440690', e2:'448702', e5:'445177', g6:
     esgForm.reset();
     updateEsgPlaces();
     renderEsgRecords();
-    esgStatus.textContent = '친환경 이동 기록을 저장했어요.';
+    esgStatus.textContent = '이동 기록을 저장했어요.';
   });
   window.addEventListener('storage', function(e){
     if(e.key === ESG_LOG_KEY || e.key === null) renderEsgRecords();
